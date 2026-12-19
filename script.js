@@ -27,6 +27,12 @@ const operators = document.querySelectorAll(".operator");
 
 operators.forEach((button) => {
     button.addEventListener("click", () => {
+        if (secondNumber !== "") {
+            calculate();
+        }
+        if (firstNumber === "") {
+            return;
+        }
         operator = button.textContent;
     })
 })
@@ -37,13 +43,7 @@ equals.addEventListener("click", () => {
     if (firstNumber === "" || operator === null || secondNumber === "") {
         return;
     }
-    const result = operate(operator, Number(firstNumber), Number(secondNumber));
-    display.textContent = result;
-
-    firstNumber = result;
-    operator = null;
-    secondNumber = "";
-    resultShown = true;
+    calculate();
 })
 
 const clear = document.querySelector(".clear");
@@ -52,8 +52,26 @@ clear.addEventListener("click", () => {
     firstNumber = "";
     operator = null;
     secondNumber = "";
+    resultShown = false;
     display.textContent = 0;
 })
+
+function calculate() {
+    if (operator === "/" && Number(secondNumber) === 0) {
+        firstNumber = "";
+        operator = null;
+        secondNumber = "";
+        display.textContent = "Nice try, you can't divide by 0";
+        return;
+    }
+    const result = operate(operator, Number(firstNumber), Number(secondNumber));
+    display.textContent = Math.round(result * 100000) / 100000;
+
+    firstNumber = result;
+    operator = null;
+    secondNumber = "";
+    resultShown = true;
+}
 
 function add(a, b) {
     return a + b;
