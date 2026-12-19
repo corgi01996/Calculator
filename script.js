@@ -29,6 +29,9 @@ operators.forEach((button) => {
 const equals = document.querySelector(".equals");
 
 equals.addEventListener("click", () => {
+    if (firstNumber === "" || operator === null || secondNumber === "") {
+        return;
+    }
     const result = operate(operator, Number(firstNumber), Number(secondNumber));
     display.textContent = result;
 })
