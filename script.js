@@ -33,6 +33,15 @@ equals.addEventListener("click", () => {
     display.textContent = result;
 })
 
+const clear = document.querySelector(".clear");
+
+clear.addEventListener("click", () => {
+    firstNumber = "";
+    operator = null;
+    secondNumber = "";
+    display.textContent = 0;
+})
+
 function add(a, b) {
     return a + b;
 }
