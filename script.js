@@ -1,15 +1,36 @@
 let firstNumber = "";
-let operator;
+let operator = null;
 let secondNumber = "";
 
-const display = document.querySelector(".display")
+const display = document.querySelector(".display");
 const digit = document.querySelectorAll(".digit");
 
 digit.forEach((button) => {
     button.addEventListener("click", () => {
-        firstNumber += button.textContent;
-        display.textContent = firstNumber;
+        if (operator === null) {
+            firstNumber += button.textContent;
+            display.textContent = firstNumber;
+        }
+        else {
+            secondNumber += button.textContent;
+            display.textContent = secondNumber;
+        }
     })
+})
+
+const operators = document.querySelectorAll(".operator");
+
+operators.forEach((button) => {
+    button.addEventListener("click", () => {
+        operator = button.textContent;
+    })
+})
+
+const equals = document.querySelector(".equals");
+
+equals.addEventListener("click", () => {
+    const result = operate(operator, Number(firstNumber), Number(secondNumber));
+    display.textContent = result;
 })
 
 function add(a, b) {
