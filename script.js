@@ -61,7 +61,7 @@ function calculate() {
         firstNumber = "";
         operator = null;
         secondNumber = "";
-        display.textContent = "Nice try, you can't divide by 0";
+        display.textContent = "Nice try!";
         return;
     }
     const result = operate(operator, Number(firstNumber), Number(secondNumber));
